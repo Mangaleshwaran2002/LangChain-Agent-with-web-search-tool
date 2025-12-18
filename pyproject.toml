@@ -1,0 +1,13 @@
+[project]
+name = "chatbot-with-tool"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.1.3",
+    "langchain-ollama>=1.0.1",
+    "pandas>=2.3.3",
+    "rich>=14.2.0",
+    "streamlit>=1.52.2",
+]
