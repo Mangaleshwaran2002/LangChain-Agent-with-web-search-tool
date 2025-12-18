@@ -31,8 +31,8 @@ To run this application, you'll need to install the following Python packages:
 Step 1: **Clone the Repository**
 
 ```bash
-git clone https://github.com/Mangaleshwaran2002/Chatbot-using-LangChain-Ollama-and-Streamlit.git
-cd Chatbot-using-LangChain-Ollama-and-Streamlit
+git clone https://github.com/Mangaleshwaran2002/LangChain-Agent-with-web-search-tool.git
+cd LangChain-Agent-with-web-search-tool
 ```
 
 Step 2: **Create a virtual environment (recommended)**
