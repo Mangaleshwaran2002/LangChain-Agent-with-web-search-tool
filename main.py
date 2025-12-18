@@ -4,7 +4,7 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from rich.console import Console
 from rich.live import Live
 from rich.markdown import Markdown
-from tools import web_search, get_current_date_time
+from tools import web_search,get_current_date,get_current_time
 
 console = Console()
 MODEL_NAME = "llama3.2:3b"  # change to the model you have locally
@@ -22,7 +22,7 @@ try:
 
     agent = create_agent(
         model=llm,
-        tools=[web_search, get_current_date_time],
+        tools=[web_search,get_current_date,get_current_time],
     )
 except Exception as err:
     console.print_exception(err)

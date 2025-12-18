@@ -5,7 +5,7 @@ import streamlit as st
 from langchain.agents import create_agent
 from langchain_ollama.chat_models import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
-from tools import web_search, get_current_date_time
+from tools import web_search, get_current_date,get_current_time
 from helper import get_model_list
 
 # ------------------------------------------------------------------
@@ -26,7 +26,7 @@ try:
         MODEL_NAME = st.selectbox(
             "Select any model", options=get_model_list(), placeholder="select model"
         )
-        TEMPERATURE = float(st.text_input("Enter model temperature", value="0.5"))
+        TEMPERATURE = float(st.text_input("Enter model temperature", value="0.0"))
         st.write(f"**Model:** `{MODEL_NAME}`")
         st.write(f"**Temperature:** `{TEMPERATURE}`")
         if st.button("🔄 Reset conversation"):
@@ -38,6 +38,7 @@ except Exception as err:  # catch any exception that occurs during initializatio
 SYSTEM_PROMPT = (
     "You are a helpful assistant. If you don't know an answer, "
     "you will use the tools to get the answer. Use the tool properly to answer the user query."
+    "check your answer before giving your answer" 
 )
 
 # Initialise the Ollama chat model.
@@ -47,7 +48,7 @@ try:
     # Create the agent, binding the two tools we just defined.
     agent = create_agent(
         model=llm,
-        tools=[web_search, get_current_date_time],
+        tools=[web_search, get_current_date,get_current_time],
     )
 except Exception as err:  # catch any exception that occurs during initialization
     st.error(f"Error: {err}")
@@ -83,6 +84,7 @@ if user_input:
         full_response = ""
         tools = st.empty()
         placeholder = st.empty()
+        placeholder.markdown(" **Generating response** ")
         # The `agent.stream` yields (chunk, metadata) tuples.
         for chunk, metadata in agent.stream(
             {"messages": st.session_state["messages"]},
@@ -92,14 +94,12 @@ if user_input:
             if metadata.get("langgraph_node") == "tools":
                 # Show which tool was invoked (debug / transparency).
                 tools.markdown(
-                    f"*🔧 tool called:* **{getattr(chunk, 'name', '')}**\n\n"
+                    f"*🔧 tool called:* **{getattr(chunk, 'name', '')}**"
                 )
                 continue
-
             # Normal text output from the LLM.
             if getattr(chunk, "content", ""):
                 full_response += getattr(chunk, "content")
                 placeholder.markdown(full_response)
-
         # Once streaming finishes, store the assistant reply.
         st.session_state["messages"].append(AIMessage(content=full_response))

@@ -15,7 +15,9 @@ The app streams responses from an Ollama model, keeps conversation history, and 
 - **Simple UI** – Streamlit handles the chat layout, message bubbles, and sidebar configuration.
 
 ## Screenshots
-![Chatbot in Action](https://raw.githubusercontent.com/Mangaleshwaran2002/Chatbot-using-LangChain-Ollama-and-Streamlit/refs/heads/master/screenshots/Screencast_recording.gif)
+![Chatbot in Action](./Screenshots/Screenshot.png)
+[![Watch the video](./Screenshots/Screenshot_two.png)](./Screenshots/ScreenRecord.mp4)
+
 
 ## Requirements
 

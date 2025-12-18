@@ -54,21 +54,34 @@ def web_search(query: str, num_results: int = 5) -> str:
 
 
 @tool
-def get_current_date_time() -> str:
-    """Get the current date and time
+def get_current_time() -> str:
+    """Get the Exact  time
 
     Returns:
-        Current Date and time. Example: "Wednesday, 18 December 2024, 07:18 AM"
+        Exact Time . Example: "07:18 AM"
     """
 
     try:
-        formatted_date = datetime.now().strftime("%A, %d %B %Y, %I:%M %p")
-        return formatted_date
+        formatted_time = datetime.now().strftime("%I:%M %p")
+        return formatted_time
 
     except Exception as e:
         return f"Search error: {str(e)}"
 
+@tool
+def get_current_date() -> str:
+    """Get the Exact date 
 
+    Returns:
+        Exact Date. Example: "Wednesday, 18 December 2024"
+    """
+
+    try:
+        formatted_date = datetime.now().strftime("%A, %d %B %Y")
+        return formatted_date
+
+    except Exception as e:
+        return f"Search error: {str(e)}"
 @tool
 def calculate(expression: str) -> str:
     """Safely evaluate mathematical expressions using AST parsing.
