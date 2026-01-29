@@ -66,9 +66,9 @@ ollama serve  # Run in a separate terminal
 Step 5:  **Streamlit UI (app.py)**
 
 ```bash
-streamlit run app.py
+streamlit run ui.py
 # or, with uv:
-uv run streamlit run app.py
+uv run streamlit run ui.py
 ```
 
 - The sidebar lets you pick a model from the locally‑available list and set the temperature.

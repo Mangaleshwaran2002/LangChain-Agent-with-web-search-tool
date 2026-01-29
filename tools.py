@@ -14,7 +14,7 @@ from ddgs import DDGS
 # ============================================================================
 
 
-@tool
+@tool(name_or_callable='web_search',description="Search the web using DuckDuckGo. Args: (query: Search query string , num_results: Number of results to return (default: 5)) Returns:(Formatted search results with titles, descriptions, and URLs)")
 def web_search(query: str, num_results: int = 5) -> str:
     """Search the web using DuckDuckGo.
 
